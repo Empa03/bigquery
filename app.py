@@ -31,8 +31,32 @@ def show_dashboard(frame: pd.DataFrame, totals: dict[str, int | float]) -> None:
 
     # Replace this placeholder with the code from README step 4A.
     # Add the remaining steps below it.
-    st.info("Försäljningsdata är inlästa. Slutför visualiseringarna i steg 4 i README.")
+    transactions, units, revenue = st.columns(3)
+    transactions.metric("Transaktioner", whole_number(totals["sale_count"]))
+    units.metric("Sålda enheter", whole_number(totals["units_sold"]))
+    revenue.metric("Omsättning", sek(totals["revenue"]))
 
+    by_month = frame.groupby("month", as_index=False)["revenue"].sum()
+    monthly, categories = st.columns(2)
+
+    with monthly:
+        st.subheader("Omsättning per månad")
+        st.bar_chart(by_month, x="month", y="revenue", x_label="Månad", y_label="SEK")
+
+    by_category = frame.groupby("category", as_index=False)["revenue"].sum()
+
+    with categories:
+        st.subheader("Omsättning per produktkategori")
+        st.bar_chart(
+            by_category,
+            x="category",
+            y="revenue",
+            x_label="Produktkategori",
+            y_label="SEK",
+            sort="-revenue",
+        )
+    st.subheader("Månad och kategori")
+    st.dataframe(frame.sort_values(["month", "category"]), hide_index=True)
 
 def main() -> None:
     st.set_page_config(page_title="Försäljningsdashboard", layout="wide")

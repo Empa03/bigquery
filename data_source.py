@@ -63,14 +63,22 @@ def normalize_sales_types(frame: pd.DataFrame) -> pd.DataFrame:
 
 
 def to_sales_frame(records: list[dict]) -> pd.DataFrame:
+    validate_sales_rows(records)
+
+    frame = pd.DataFrame.from_records(
+        records,
+        columns=COLUMNS,
+    )
+
+    return normalize_sales_types(frame)
     # TODO 2: Check every row and build a DataFrame with the shared columns.
     # Return the frame with its numeric values normalized.
-    raise LabStep("Fyll i konverteringen i steg 2 i README.")
 
 
 def load_local(path: Path = LOCAL_DATA) -> pd.DataFrame:
-    # TODO 2: Read the records and pass them to to_sales_frame.
-    raise LabStep("Fyll i den lokala datainläsningen i steg 2 i README.")
+    records = read_local_records(path)
+    return to_sales_frame(records)
+
 
 
 def load_bigquery(settings: Settings) -> pd.DataFrame:
