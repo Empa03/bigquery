@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.pytest_cache/
+application_default_credentials.json
+*credentials*.json
+*service-account*.json
+*service_account*.json
+.streamlit/secrets.toml
